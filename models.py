@@ -17,7 +17,8 @@ from scipy.optimize import linprog
 from scipy.sparse import lil_matrix
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(HERE, "data")
+# Files live in ./data; if they were uploaded to the repository root instead, look there too.
+DATA = os.path.join(HERE, "data") if os.path.exists(os.path.join(HERE, "data", "model_inputs.json")) else HERE
 M = json.load(open(os.path.join(DATA, "model_inputs.json")))
 FC = pd.read_csv(os.path.join(DATA, "forecast_2027.csv"), parse_dates=["month"])
 SCORES = pd.read_csv(os.path.join(DATA, "package_scores_2027.csv"))

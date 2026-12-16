@@ -286,7 +286,12 @@ with tabs[3]:
 # --------------------------------------------------------------------------------------------
 with tabs[4]:
     import os
-    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "Tool_Scorecard_Dashboard.html")
+    here = os.path.dirname(os.path.abspath(__file__))
+    p = next((q for q in (os.path.join(here, "assets", "Tool_Scorecard_Dashboard.html"),
+                          os.path.join(here, "Tool_Scorecard_Dashboard.html")) if os.path.exists(q)), None)
+    if p is None:
+        st.info("Add Tool_Scorecard_Dashboard.html to the repository to show the scorecard here.")
+        st.stop()
     html = open(p, encoding="utf-8").read()
     if hasattr(st, "iframe"):
         st.iframe(html, height=1900)
